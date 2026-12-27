@@ -3,115 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0a">
-  <meta name="description" content="Saim Ahmad — Shopify and WordPress developer creating thoughtful ecommerce stores and modern websites.">
-  <meta property="og:title" content="Saim Ahmad — Shopify & WordPress Developer">
-  <meta property="og:description" content="Thoughtful websites. Better digital storefronts. Built with care.">
+  <meta name="theme-color" content="#0d0f0d">
+  <meta name="description" content="Saim Ahmad — Shopify and WordPress developer creating thoughtful storefronts and digital experiences.">
+  <meta property="og:title" content="Saim Ahmad — Digital Experiences">
+  <meta property="og:description" content="Shopify stores and WordPress websites with a little more intention.">
   <meta property="og:type" content="website">
-  <title>Saim Ahmad — Shopify & WordPress Developer</title>
+  <title>Saim Ahmad® — Digital Experiences</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="loader" aria-hidden="true"><div class="loader-mark">SA<span>.</span></div><div class="loader-track"><i></i></div><p>MAKING THINGS MOVE</p></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <canvas id="particle-field" aria-hidden="true"></canvas>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><span></span><b></b></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-core"></span><span class="cursor-label">EXPLORE</span></div>
 
-  <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="Saim Ahmad, back to top"><span class="wordmark-symbol">S<span>.</span></span><span>SAIM AHMAD</span></a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Saim Ahmad home"><span class="brand-mark">S<span>.</span></span><span class="brand-name">SAIM AHMAD<small>INDEPENDENT DEVELOPER</small></span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#work">Work <sup>01</sup></a>
-      <a href="#about">About <sup>02</sup></a>
-      <a href="#services">Services <sup>03</sup></a>
-      <a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
+      <a href="#work"><span>01</span> Work</a>
+      <a href="#about"><span>02</span> Studio</a>
+      <a href="#services"><span>03</span> Services</a>
+      <a class="nav-cta magnetic" href="#contact">Start a project <b>↗</b></a>
     </nav>
-    <button class="menu-button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
-  <div class="mobile-menu" aria-hidden="true">
-    <a href="#work">Work <span>01</span></a><a href="#about">About <span>02</span></a><a href="#services">Services <span>03</span></a><a href="#contact">Contact <span>04</span></a>
-  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#work"><span>01</span> Work <b>↗</b></a>
+    <a href="#about"><span>02</span> Studio <b>↗</b></a>
+    <a href="#services"><span>03</span> Services <b>↗</b></a>
+    <a href="#contact"><span>04</span> Contact <b>↗</b></a>
+    <p>SHOPIFY / WORDPRESS / DIGITAL CRAFT</p>
+  </nav>
 
   <main id="top">
-    <section class="hero section-shell" aria-labelledby="hero-title">
-      <div class="hero-topline mono"><span><i class="live-dot"></i> AVAILABLE FOR FREELANCE PROJECTS</span><span>INDEPENDENT WEB DEVELOPER · 2026</span></div>
-      <div class="hero-main">
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-topline mono">
+        <span><i class="status-dot"></i> AVAILABLE FOR SELECT PROJECTS</span>
+        <span>PAKISTAN · WORKING WORLDWIDE</span>
+      </div>
+      <div class="hero-layout">
         <div class="hero-copy">
-          <p class="hero-kicker mono">DESIGN-MINDED DEVELOPMENT</p>
-          <h1 id="hero-title">Saim<br><span class="surname">Ahmad<span class="title-period">.</span></span></h1>
-          <div class="hero-bottomline">
-            <p class="role-line">Shopify &amp; WordPress<br>developer<span class="role-star">✳</span></p>
-            <div class="hero-intro"><p>I design and build thoughtful Shopify stores and WordPress websites — with considered details, clear journeys, and a little bit of motion.</p><a class="underlink" href="#work">Explore selected work <span>↓</span></a></div>
+          <p class="eyebrow hero-eyebrow"><span class="eyebrow-index">A—01</span> DESIGN-MINDED DEVELOPMENT</p>
+          <h1 id="hero-title">Digital<br><span class="title-outline">things</span> with<br><em>feeling.</em></h1>
+          <div class="hero-bottom">
+            <p class="hero-role">I'm <strong>Saim Ahmad</strong> —<br>Shopify &amp; WordPress developer.</p>
+            <div class="hero-intro">
+              <p>I turn good ideas into clear, considered websites and storefronts that feel as good as they work.</p>
+              <a class="text-link" href="#work">Explore selected work <span>↓</span></a>
+            </div>
           </div>
         </div>
-        <div class="hero-art" aria-label="Interactive particle field. Move your pointer, press and hold, or tap.">
-          <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
-          <div class="hero-core"><span>SA</span><small>WEB<br>CRAFT</small></div>
-          <div class="art-label art-label-top mono">FIG. 01 — DIGITAL PLAYGROUND</div>
-          <div class="art-label art-label-bottom mono">MOVE · PRESS & HOLD · RELEASE</div>
-          <span class="art-cross cross-a">+</span><span class="art-cross cross-b">+</span>
+        <div class="hero-visual" aria-label="Interactive particle field. Move your pointer, press and hold, then release.">
+          <div class="visual-ring ring-one"></div><div class="visual-ring ring-two"></div><div class="visual-ring ring-three"></div>
+          <div class="visual-cross cross-one">+</div><div class="visual-cross cross-two">+</div>
+          <div class="visual-core"><span>SA</span><small>CREATIVE<br>DEVELOPMENT</small></div>
+          <div class="visual-coordinate mono">FIELD STUDY / 001<br><span>MOVE · HOLD · RELEASE</span></div>
+          <div class="visual-side-note mono">INTERACTIVE<br>MATTER™</div>
         </div>
       </div>
-      <div class="hero-footer mono"><span>RAHIM YAR KHAN, PAKISTAN</span><span class="scroll-note"><i></i> SCROLL TO EXPLORE</span><span>INDEPENDENT / REMOTE</span></div>
+      <div class="hero-bottomline mono"><span>RAHIM YAR KHAN, PK</span><span class="scroll-cue"><i></i> SCROLL TO DISCOVER</span><span>INDEPENDENT / REMOTE</span></div>
+      <div class="hero-stamp" aria-hidden="true"><span>DESIGN</span><b>✳</b><span>BUILD</span><b>✳</b><span>REFINE</span></div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>SHOPIFY DEVELOPMENT <b>✳</b> WORDPRESS <b>✳</b> ECOMMERCE EXPERIENCE <b>✳</b> WEB DESIGN <b>✳</b> ON-PAGE SEO <b>✳</b>&nbsp;</span><span>SHOPIFY DEVELOPMENT <b>✳</b> WORDPRESS <b>✳</b> ECOMMERCE EXPERIENCE <b>✳</b> WEB DESIGN <b>✳</b> ON-PAGE SEO <b>✳</b>&nbsp;</span></div></div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>SHOPIFY STORES <b>✳</b> WORDPRESS WEBSITES <b>✳</b> ECOMMERCE EXPERIENCE <b>✳</b> THOUGHTFUL DETAILS <b>✳</b>&nbsp;</span><span>SHOPIFY STORES <b>✳</b> WORDPRESS WEBSITES <b>✳</b> ECOMMERCE EXPERIENCE <b>✳</b> THOUGHTFUL DETAILS <b>✳</b>&nbsp;</span></div></div>
 
-    <section class="work-section section-shell" id="work">
-      <div class="section-heading"><div><p class="eyebrow mono">01 / SELECTED WORK</p><h2>Made with<br><em>intention.</em></h2></div><p class="section-aside">A few directions and storefront concepts.<br>Choose a project to take a closer look.</p></div>
-      <div class="work-list">
-        <button class="work-row" data-project="north" type="button">
-          <span class="work-index mono">01</span><span class="work-name"><strong>North Studio</strong><small>Shopify · Lifestyle storefront concept</small></span>
-          <span class="work-preview preview-north" aria-hidden="true"><span class="preview-nav">NORTH STUDIO <i>SHOP&nbsp;&nbsp; ABOUT&nbsp;&nbsp; JOURNAL</i></span><span class="preview-heading">Less,<br><i>but better.</i></span><span class="preview-bottle"></span><span class="preview-foot">OBJECTS FOR SLOW LIVING ↗</span></span>
-          <span class="work-type mono">ECOMMERCE</span><span class="work-arrow">↗</span>
+    <section class="work-section section-wrap" id="work">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow"><span class="eyebrow-index">01 /</span> SELECTED DIRECTIONS</p><h2>Made to<br><em>mean something.</em></h2></div>
+        <p class="section-note">Three self-initiated concepts.<br>Different worlds, one point of view.<br><span>SELECT A CARD TO EXPLORE ↗</span></p>
+      </div>
+      <div class="project-grid">
+        <button class="project-card project-wide reveal" type="button" data-project="north" data-cursor="OPEN CASE">
+          <span class="project-meta mono"><span>01 / SHOPIFY CONCEPT</span><span>ECOMMERCE ↗</span></span>
+          <span class="project-art art-north">
+            <span class="north-top"><b>NORTH / OBJECTS</b><i>SHOP&nbsp;&nbsp; STORY&nbsp;&nbsp; JOURNAL</i></span>
+            <span class="north-copy"><small>THE EVERYDAY, RECONSIDERED</small><strong>Less,<br><em>but better.</em></strong><span>OBJECTS FOR SLOW LIVING ↗</span></span>
+            <span class="north-product north-bottle"></span><span class="north-product north-vase"></span><span class="north-product north-cube"></span>
+            <span class="north-orbit"></span>
+            <span class="art-index">N° 01</span>
+          </span>
+          <span class="project-caption"><span><strong>North Studio</strong><small>A quieter kind of commerce.</small></span><b>↗</b></span>
         </button>
-        <button class="work-row" data-project="hayat" type="button">
-          <span class="work-index mono">02</span><span class="work-name"><strong>Hayat &amp; Company</strong><small>WordPress · Brand website concept</small></span>
-          <span class="work-preview preview-hayat" aria-hidden="true"><span class="hayat-brand">HAYAT <i>&amp; COMPANY</i></span><span class="hayat-heading">Make room<br>for <i>beautiful.</i></span><span class="hayat-shape"></span><span class="hayat-foot">THE ART OF LIVING ↗</span></span>
-          <span class="work-type mono">BRAND WEBSITE</span><span class="work-arrow">↗</span>
+        <button class="project-card reveal" type="button" data-project="hayat" data-cursor="OPEN CASE">
+          <span class="project-meta mono"><span>02 / WORDPRESS CONCEPT</span><span>BRAND ↗</span></span>
+          <span class="project-art art-hayat">
+            <span class="hayat-top">HAYAT <i>&amp; COMPANY</i><small>OBJECTS / SPACES / LIFE</small></span>
+            <span class="hayat-copy">Make room<br>for <em>beautiful.</em></span>
+            <span class="hayat-shape shape-a"></span><span class="hayat-shape shape-b"></span>
+            <span class="hayat-bottom">THE ART OF LIVING — EST. 2026</span>
+            <span class="art-index">N° 02</span>
+          </span>
+          <span class="project-caption"><span><strong>Hayat &amp; Company</strong><small>An editorial home for a lifestyle brand.</small></span><b>↗</b></span>
         </button>
-        <button class="work-row" data-project="poshaq" type="button">
-          <span class="work-index mono">03</span><span class="work-name"><strong>POSHAQ</strong><small>Shopify · Fashion store concept</small></span>
-          <span class="work-preview preview-poshaq" aria-hidden="true"><span class="poshaq-nav">POSHAQ <i>NEW SEASON / 26</i></span><span class="poshaq-heading">FORM<br><i>follows</i><br>feeling.</span><span class="poshaq-disc"></span><span class="poshaq-foot">A STUDY IN MODERN ELEGANCE ↗</span></span>
-          <span class="work-type mono">FASHION</span><span class="work-arrow">↗</span>
+        <button class="project-card reveal" type="button" data-project="poshaq" data-cursor="OPEN CASE">
+          <span class="project-meta mono"><span>03 / SHOPIFY CONCEPT</span><span>FASHION ↗</span></span>
+          <span class="project-art art-poshaq">
+            <span class="poshaq-top"><b>POSHAQ</b><i>NEW SEASON / 26</i></span>
+            <span class="poshaq-title">FORM<br><em>follows</em><br>feeling.</span>
+            <span class="poshaq-sculpture"></span><span class="poshaq-caption">A STUDY IN MODERN ELEGANCE</span>
+            <span class="art-index">N° 03</span>
+          </span>
+          <span class="project-caption"><span><strong>POSHAQ</strong><small>A campaign-led fashion storefront.</small></span><b>↗</b></span>
         </button>
       </div>
-      <p class="concept-note mono"><span>✳</span> CONCEPT WORK — These are design explorations, not claimed client launches.</p>
+      <p class="concept-disclaimer mono reveal"><i>✳</i> CONCEPT WORK — These are independent design explorations, not claimed client launches.</p>
     </section>
 
     <section class="about-section" id="about">
-      <div class="section-shell about-grid">
-        <div class="about-left"><p class="eyebrow mono">02 / A LITTLE ABOUT ME</p><div class="about-stamp"><div class="stamp-orbit">DESIGN · BUILD · REFINE ·</div><div class="stamp-center">SA<span>✳</span></div><small>WEB DEVELOPER<br>PAKISTAN</small></div></div>
-        <div class="about-copy"><h2>Good websites<br>should feel as good<br>as they <em>work.</em></h2><p>I care about the details people notice and the ones they don't: the first impression, the mobile experience, the structure behind each page, and the journey from browsing to buying.</p><p>My focus is Shopify and WordPress — bringing design thinking and practical development together to create digital experiences that feel considered and work smoothly.</p><a class="underlink" href="#contact">Have something in mind? <span>↗</span></a></div>
+      <div class="section-wrap about-layout">
+        <div class="about-aside reveal"><p class="eyebrow"><span class="eyebrow-index">02 /</span> A LITTLE CONTEXT</p><div class="about-emblem"><span class="emblem-orbit"></span><strong>SA<span>®</span></strong><small>WEB DEVELOPER<br>BASED IN PAKISTAN</small></div><p class="aside-label mono">CURIOUS BY DEFAULT.<br>CAREFUL BY DESIGN.</p></div>
+        <div class="about-main reveal"><p class="big-statement">A website is more than a pretty screen. It's a <em>feeling,</em> a path, and a hundred tiny decisions.</p><div class="about-columns"><p>I care about the details people notice and the ones they don't: the first impression, the mobile experience, the structure behind each page, and the journey from browsing to buying.</p><p>My focus is Shopify and WordPress — pairing design thinking with practical development to create digital experiences that feel considered and work smoothly.</p></div><a class="text-link" href="#contact">A project on your mind? <span>↗</span></a></div>
       </div>
     </section>
 
-    <section class="services-section section-shell" id="services">
-      <div class="section-heading"><div><p class="eyebrow mono">03 / WHAT I CAN HELP WITH</p><h2>From idea<br>to <em>online.</em></h2></div><p class="section-aside">Clear communication. Thoughtful execution.<br>No unnecessary complexity.</p></div>
-      <div class="services-list">
-        <article class="service-row"><span class="service-num mono">01</span><div><h3>Shopify development</h3><p>Store setup, theme customization, product pages, collections, and polished shopping experiences.</p></div><span class="service-mark">↗</span></article>
-        <article class="service-row"><span class="service-num mono">02</span><div><h3>WordPress websites</h3><p>Responsive business websites and landing pages built around your brand, content, and goals.</p></div><span class="service-mark">↗</span></article>
-        <article class="service-row"><span class="service-num mono">03</span><div><h3>Store &amp; page optimization</h3><p>Mobile improvements, product-page structure, on-page SEO fundamentals, and clearer user journeys.</p></div><span class="service-mark">↗</span></article>
+    <section class="services-section section-wrap" id="services">
+      <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-index">03 /</span> HOW I CAN HELP</p><h2>Good ideas,<br><em>well made.</em></h2></div><p class="section-note">Thoughtful execution.<br>Clear communication.<br>No unnecessary complexity.</p></div>
+      <div class="service-list">
+        <article class="service-item reveal"><button class="service-trigger" type="button" aria-expanded="false"><span class="service-number mono">01</span><span class="service-title">Shopify development</span><span class="service-symbol">+</span></button><div class="service-panel"><p>Store setup, theme customization, product pages, collections and polished shopping experiences designed to make browsing feel effortless.</p><div class="service-tags"><span>Store setup</span><span>Theme refinement</span><span>Product pages</span><span>Collections</span></div></div></article>
+        <article class="service-item reveal"><button class="service-trigger" type="button" aria-expanded="false"><span class="service-number mono">02</span><span class="service-title">WordPress websites</span><span class="service-symbol">+</span></button><div class="service-panel"><p>Responsive business websites and landing pages built around your brand, content and goals — with a structure that's easy to navigate and maintain.</p><div class="service-tags"><span>Business websites</span><span>Elementor</span><span>Landing pages</span><span>Responsive layouts</span></div></div></article>
+        <article class="service-item reveal"><button class="service-trigger" type="button" aria-expanded="false"><span class="service-number mono">03</span><span class="service-title">Store &amp; page optimization</span><span class="service-symbol">+</span></button><div class="service-panel"><p>Practical improvements to mobile layouts, product-page structure, on-page SEO fundamentals and the path people take toward action.</p><div class="service-tags"><span>Mobile UX</span><span>On-page SEO</span><span>Content structure</span><span>Performance basics</span></div></div></article>
       </div>
-      <div class="toolkit"><p class="eyebrow mono">TOOLS I WORK WITH</p><div class="tool-tags"><span>Shopify</span><span>WordPress</span><span>Elementor</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive UI</span><span>On-page SEO</span></div></div>
+      <div class="toolkit reveal"><span class="mono">CURRENT TOOLKIT</span><div class="toolkit-tags"><span>Shopify</span><span>WordPress</span><span>Elementor</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive UI</span><span>On-page SEO</span></div></div>
+    </section>
+
+    <section class="process-section section-wrap">
+      <div class="process-intro reveal"><p class="eyebrow"><span class="eyebrow-index">04 /</span> THE WORKFLOW</p><h2>From first thought<br>to <em>final click.</em></h2><p>A simple process keeps the work focused and the surprises to a minimum.</p></div>
+      <div class="process-steps">
+        <div class="process-step reveal"><span class="mono">01 — DISCOVER</span><h3>Understand<br>the why.</h3><p>Goals, audience, references and what success should feel like.</p></div>
+        <div class="process-step reveal"><span class="mono">02 — SHAPE</span><h3>Find the<br>direction.</h3><p>Structure, visual language and the details that make it yours.</p></div>
+        <div class="process-step reveal"><span class="mono">03 — BUILD</span><h3>Make it<br>real.</h3><p>Responsive development, thoughtful interactions and real content.</p></div>
+        <div class="process-step reveal"><span class="mono">04 — REFINE</span><h3>Polish every<br>last detail.</h3><p>Testing, feedback and a cleaner experience across screens.</p></div>
+      </div>
     </section>
 
     <section class="playground-section">
-      <div class="section-shell playground-grid"><div class="playground-copy"><p class="eyebrow mono">04 / PARTICLE PLAYGROUND</p><h2>Give the<br>field a <em>word.</em></h2><p>Type something. Watch the particles find their shape. This little corner is here to be played with.</p><form id="word-form" class="word-form"><label class="sr-only" for="word-input">Enter a word</label><input id="word-input" type="text" maxlength="14" value="DREAM" autocomplete="off" spellcheck="false" placeholder="TYPE A WORD"><button type="submit" aria-label="Shape particles into your word">↗</button></form><p class="mono playground-hint">UP TO 14 CHARACTERS · PRESS ENTER</p></div><div class="playground-stage"><canvas id="word-canvas" aria-label="Animated particles forming your word"></canvas><span class="stage-corner mono">INTERACTIVE STUDY / 01</span></div></div>
+      <div class="section-wrap playground-layout">
+        <div class="playground-copy reveal"><p class="eyebrow"><span class="eyebrow-index">05 /</span> INTERACTIVE PLAYGROUND</p><h2>Give the<br>field a <em>word.</em></h2><p>Type a word and watch the particles gather into its shape. Move your pointer through the field to scatter them again.</p><form id="word-form" class="word-form"><label class="sr-only" for="word-input">Type a word for the particle field</label><input id="word-input" type="text" maxlength="12" value="CREATE" autocomplete="off" spellcheck="false" placeholder="TYPE A WORD"><button class="magnetic" type="submit" aria-label="Shape particles into your word">↗</button></form><p class="playground-hint mono">12 CHARACTERS MAX · PRESS ENTER</p><div class="playground-controls mono"><span><i></i> LIVE PARTICLES</span><span>POINTER TO DISTURB ↗</span></div></div>
+        <div class="playground-stage reveal"><canvas id="word-canvas" aria-label="Particles forming the word you enter"></canvas><span class="stage-coord mono">CANVAS / 001</span><span class="stage-corner mono">A SMALL STUDY IN MOTION</span></div>
+      </div>
     </section>
 
-    <section class="contact-section section-shell" id="contact"><div class="contact-top"><p class="eyebrow mono">05 / HAVE A PROJECT?</p><span class="contact-orbit" aria-hidden="true">✳</span></div><h2>Let's make<br>something <em>matter.</em></h2><div class="contact-bottom"><p>Have a store to build, a website to improve, or an idea that needs a place on the internet? Tell me a little about it.</p><a class="contact-link" href="mailto:www.dreamlyrics@gmail.com?subject=Project%20enquiry"><span>START A CONVERSATION</span><b>↗</b></a></div></section>
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-top reveal"><p class="eyebrow"><span class="eyebrow-index">06 /</span> HAVE SOMETHING IN MIND?</p><span class="contact-orbit" aria-hidden="true">LET'S MAKE IT MATTER · LET'S MAKE IT MATTER ·</span></div>
+      <div class="contact-main reveal"><h2>Let's make<br><em>something good.</em></h2><div class="contact-copy"><p>A store to build, a website to refine, or an idea that needs a place on the internet? Tell me a little about it.</p><a class="contact-email" href="mailto:www.dreamlyrics@gmail.com?subject=Project%20enquiry">www.dreamlyrics@gmail.com <span>↗</span></a><button class="copy-email" type="button" data-copy-email>Copy email <span>＋</span></button></div></div>
+      <div class="contact-footer mono"><span>RAHIM YAR KHAN · PAKISTAN</span><span>OPEN TO REMOTE PROJECTS</span><a href="https://github.com/DreamLyrics" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
+    </section>
   </main>
 
-  <footer class="footer section-shell"><a class="footer-brand" href="#top">SA<span>.</span></a><span class="mono footer-location">RAHIM YAR KHAN, PAKISTAN · REMOTE</span><div class="footer-links"><a href="https://github.com/DreamLyrics" target="_blank" rel="noreferrer" data-cursor="GITHUB">GITHUB ↗</a><a href="mailto:www.dreamlyrics@gmail.com">EMAIL ↗</a></div><span class="mono copyright">© <span id="year">2026</span> SAIM AHMAD</span></footer>
+  <footer class="site-footer section-wrap"><a class="footer-brand" href="#top">SA<span>®</span></a><span class="footer-note mono">BUILT WITH CURIOSITY &amp; A LITTLE MOTION.</span><span class="footer-year mono">© <span id="year"></span> SAIM AHMAD</span><a class="back-top mono" href="#top">BACK TO TOP ↑</a></footer>
 
-  <div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <button class="modal-backdrop" data-close aria-label="Close project details"></button>
-    <div class="modal-panel"><button class="modal-close" data-close aria-label="Close">×</button><p class="eyebrow mono" id="modal-kicker"></p><h2 id="modal-title"></h2><p class="modal-description" id="modal-description"></p><div class="modal-preview" id="modal-preview"></div><div class="modal-meta"><div><span class="mono">FOCUS</span><div id="modal-tags"></div></div><p class="mono">SELF-INITIATED CONCEPT</p></div></div>
-  </div>
-  <script src="script.js"></script>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-top mono"><span id="dialog-kicker">PROJECT / CONCEPT</span><button class="dialog-close" type="button" aria-label="Close project details">CLOSE <b>×</b></button></div>
+      <div class="dialog-art" id="dialog-art"></div>
+      <div class="dialog-content"><div><p class="eyebrow">INDEPENDENT CONCEPT / 2026</p><h2 id="dialog-title">North Studio</h2></div><div><p id="dialog-description"></p><div class="dialog-tags" id="dialog-tags"></div><p class="dialog-disclaimer">This is a self-initiated concept, not a client launch.</p></div></div>
+    </div>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

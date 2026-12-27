@@ -1,34 +1,42 @@
-# Saim Ahmad — Interactive Portfolio
+# Saim Ahmad — Portfolio v6
 
-A static, GitHub Pages-compatible portfolio for Saim Ahmad, Shopify & WordPress developer.
+An original, dark editorial portfolio for Shopify and WordPress development. Built with plain HTML, CSS and JavaScript for GitHub Pages.
 
 ## Files
-- `index.html` — semantic page structure and project concept content
-- `style.css` — responsive dark visual system, motion, custom cursor and layouts
-- `script.js` — canvas particle vortex, pointer forces, shockwaves, word playground, navigation, project dialogs and scroll interactions
 
-## Run locally
-Open `index.html` in a modern browser. No build step or package installation is required.
+- `index.html` — page structure and content
+- `style.css` — visual system, responsive layout and animation styles
+- `script.js` — particle field, custom cursor, scroll reveals, interactions and playground
+
+## Preview locally
+
+Extract the ZIP and open `index.html` in a modern browser. For best local testing, serve the folder with a local static server:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
 
 ## Publish on GitHub Pages
-1. Extract the ZIP.
-2. Upload the contents of the `saim-ahmad-portfolio-v5` folder (not the folder itself) to the repository root.
-3. Commit to `main`.
-4. In repository Settings → Pages, keep `Deploy from a branch`, `main`, and `/(root)`.
+
+Upload the **contents** of this folder to the root of the `main` branch in `DreamLyrics/saim-ahmad-portfolio`. The repository root should contain `index.html`, `style.css`, `script.js` and `README.md` directly. Keep GitHub Pages set to `main` / `(root)`.
 
 ## Interactions
-- Move the pointer around the hero particle vortex to influence nearby particles.
-- Press and hold to pull particles inward; release to send a shockwave.
-- Click/tap to create ripples.
-- Scroll to see the particle field shift and fade from the hero.
-- Enter a word in the particle playground to morph the field into text.
-- Select a project row to open its concept case study.
 
-## Accessibility and compatibility
-- No framework, build process, external runtime dependency, or server-side code.
-- Uses Canvas 2D and standard browser APIs.
-- Includes keyboard-accessible navigation and project dialogs, focus handling, responsive layouts, and a reduced-motion mode.
-- The native cursor is hidden only on fine-pointer devices after the custom cursor initializes; touch devices keep native touch behavior.
+- Full-screen canvas particle field with orbit motion, nearby mesh connections, pointer attraction/repulsion, press-and-hold force well, release shockwave and scroll momentum.
+- Custom desktop cursor that replaces the native cursor only when a fine pointer and motion preferences allow it.
+- Scroll progress indicator and intersection-based section reveals.
+- Magnetic CTA buttons and 3D project-card tilt.
+- Accessible project case-study dialogs.
+- Expandable service details.
+- Word-to-particle playground with pointer disturbance.
+- Responsive mobile navigation and reduced-motion fallback.
 
-## Content accuracy
-North Studio, Hayat & Company, and POSHAQ are self-initiated portfolio concepts, not claimed client launches. Update contact details only when the intended mailbox is confirmed.
+## Portfolio honesty
+
+North Studio, Hayat & Company and POSHAQ are clearly labelled independent concepts. No client launches, testimonials or employment history are claimed.
+
+## Contact
+
+`www.dreamlyrics@gmail.com` (as supplied by the site owner).
