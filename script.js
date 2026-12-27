@@ -1,109 +1,276 @@
-// Saim Ahmad portfolio V3 — interactions
-const $ = (s, root=document) => root.querySelector(s);
-const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = matchMedia('(pointer:fine)').matches;
+'use strict';
 
-// Loader
-window.addEventListener('load', () => setTimeout(() => $('.page-loader')?.classList.add('done'), 650));
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
 
-// Theme toggle (preference is stored locally in the browser).
-const themeButton = $('.theme-toggle');
-if (localStorage.getItem('saim-theme') === 'light') document.body.classList.add('light');
-function updateThemeIcon(){ if(themeButton) $('.theme-icon',themeButton).textContent = document.body.classList.contains('light') ? '☾' : '☼'; }
-updateThemeIcon();
-themeButton?.addEventListener('click', () => {
-  document.body.classList.toggle('light');
-  localStorage.setItem('saim-theme', document.body.classList.contains('light') ? 'light' : 'dark');
-  updateThemeIcon();
-});
+// Loader and current year.
+window.addEventListener('load', () => window.setTimeout(() => $('.loader')?.classList.add('done'), 500));
+$('#year').textContent = new Date().getFullYear();
 
-// Cursor and ambient glow
-const glow = $('.cursor-glow'), cursor = $('.custom-cursor');
-if (finePointer) {
-  addEventListener('pointermove', e => {
-    if(glow){glow.style.left=`${e.clientX}px`;glow.style.top=`${e.clientY}px`;}
-    if(cursor){cursor.style.left=`${e.clientX}px`;cursor.style.top=`${e.clientY}px`;cursor.classList.add('cursor-visible');}
-  }, {passive:true});
-  document.addEventListener('pointerover', e => cursor?.classList.toggle('cursor-hover', !!e.target.closest('a,button,.project-card,.service-row')));
-  document.addEventListener('pointerleave', () => cursor?.classList.remove('cursor-visible'));
+// Reveal content as it enters the viewport.
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.13 });
+  $$('.section-heading, .work-row, .concept-note, .about-left, .about-copy, .service-row, .toolkit, .playground-copy, .playground-stage, .contact-section h2, .contact-bottom').forEach(el => {
+    el.classList.add('reveal');
+    revealObserver.observe(el);
+  });
 }
 
-// Scroll reveal and skill meter animation
-const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-  if(entry.isIntersecting){
-    const siblings = [...entry.target.parentElement.children].filter(el=>el.classList.contains('reveal'));
-    entry.target.style.transitionDelay = `${Math.max(0,siblings.indexOf(entry.target))*65}ms`;
-    entry.target.classList.add('visible'); revealObserver.unobserve(entry.target);
-  }
-}), {threshold:.12});
-$$('.reveal').forEach(el=>revealObserver.observe(el));
-const skillObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-  if(entry.isIntersecting){
-    $$('.skill-track i',entry.target).forEach(bar=>bar.style.setProperty('--level',bar.dataset.level));
-    entry.target.classList.add('animated');skillObserver.unobserve(entry.target);
-  }
-}),{threshold:.3});
-$$('.skill').forEach(el=>skillObserver.observe(el));
+// Mobile navigation.
+const menuButton = $('.menu-button');
+const mobileMenu = $('.mobile-menu');
+function closeMenu() {
+  menuButton?.setAttribute('aria-expanded', 'false');
+  mobileMenu?.classList.remove('open');
+  mobileMenu?.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('menu-open');
+}
+menuButton?.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  mobileMenu.classList.toggle('open', open);
+  mobileMenu.setAttribute('aria-hidden', String(!open));
+  document.body.classList.toggle('menu-open', open);
+});
+$$('.mobile-menu a').forEach(link => link.addEventListener('click', closeMenu));
+window.addEventListener('resize', () => { if (innerWidth > 650) closeMenu(); }, { passive: true });
 
-// Mobile navigation
-const menuButton=$('.menu-toggle'), navLinks=$('.nav-links');
-menuButton?.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
-$$('.nav-links a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');}));
+// Custom cursor on devices with a precise pointer.
+const cursor = $('.cursor');
+if (finePointer && cursor && !reduceMotion) {
+  window.addEventListener('pointermove', event => {
+    cursor.style.left = `${event.clientX}px`;
+    cursor.style.top = `${event.clientY}px`;
+    cursor.classList.add('visible');
+  }, { passive: true });
+  document.addEventListener('pointerover', event => cursor.classList.toggle('hover', Boolean(event.target.closest('a, button, input'))));
+  document.addEventListener('pointerleave', () => cursor.classList.remove('visible'));
+}
 
-// Project modal data. These are concept descriptions, not client case studies.
+// Clickable project rows open honest concept case studies.
 const projects = {
- north:{title:'North Studio',kicker:'SHOPIFY STOREFRONT CONCEPT',description:'A calm, minimal ecommerce direction for a modern lifestyle brand. The concept focuses on clear product hierarchy, restrained typography and a simple path from discovery to shopping.',tags:['Shopify','Ecommerce UX','Responsive design'],visual:'<div class="mock-browser"><div class="browser-bar"><i></i><i></i><i></i><span>northstudio.store</span></div><div class="store-layout"><div class="store-nav">NORTH<span>STUDIO</span><small>SHOP&nbsp;&nbsp; ABOUT&nbsp;&nbsp; JOURNAL</small></div><div class="store-hero"><small>DESIGNED FOR EVERYDAY</small><strong>Less, but<br>better.</strong><button>EXPLORE COLLECTION ↗</button></div><div class="store-product"></div></div></div>'},
- hayat:{title:'Hayat & Company',kicker:'WORDPRESS WEBSITE CONCEPT',description:'An editorial-style brand website direction with warm tones, considered typography and a clear content structure. Designed to make a home and lifestyle brand feel welcoming and distinctive.',tags:['WordPress','Brand presentation','Responsive design'],visual:'<div class="wp-window"><div class="wp-top">HAYAT <span>&amp; COMPANY</span><small>HOME&nbsp;&nbsp; COLLECTION&nbsp;&nbsp; STORY</small></div><div class="wp-copy"><small>THE ART OF LIVING</small><strong>Make room<br>for beautiful.</strong><span>DISCOVER THE COLLECTION ↗</span></div><div class="wp-shape"></div></div>'},
- poshaq:{title:'POSHAQ',kicker:'FASHION ECOMMERCE CONCEPT',description:'A bold visual direction for a contemporary fashion storefront. The concept uses strong type, editorial composition and a focused seasonal campaign layout.',tags:['Shopify direction','Fashion ecommerce','Art direction'],visual:'<div class="poshaq"><div class="poshaq-top">POSHAQ <span>NEW SEASON / 26</span></div><div class="poshaq-main">FORM<br><i>follows</i><br>feeling.</div><div class="poshaq-bottom">A STUDY IN MODERN ELEGANCE&nbsp;&nbsp; ↗</div></div>'}
+  north: {
+    title: 'North Studio', kicker: 'SHOPIFY / LIFESTYLE STOREFRONT',
+    description: 'A calm ecommerce direction for a modern lifestyle label. This concept explores a clear product hierarchy, restrained typography, and a simple path from discovering a product to adding it to a bag.',
+    tags: ['Shopify concept', 'Ecommerce UX', 'Responsive layout'], art: 'north'
+  },
+  hayat: {
+    title: 'Hayat & Company', kicker: 'WORDPRESS / BRAND WEBSITE',
+    description: 'An editorial-style website direction for a home and lifestyle brand. Warm visual language, considered typography, and a content structure designed to make the brand feel welcoming and distinctive.',
+    tags: ['WordPress concept', 'Elementor direction', 'Brand presentation'], art: 'hayat'
+  },
+  poshaq: {
+    title: 'POSHAQ', kicker: 'SHOPIFY / FASHION ECOMMERCE',
+    description: 'A visual direction for a contemporary fashion storefront. The concept uses strong type, a campaign-led homepage, and a focused seasonal collection presentation.',
+    tags: ['Shopify concept', 'Fashion ecommerce', 'Art direction'], art: 'poshaq'
+  }
 };
-const modal=$('#project-modal');
-function openProject(key){
-  const p=projects[key];if(!p)return;
-  $('#modal-kicker').textContent=p.kicker;$('#modal-title').textContent=p.title;$('#modal-description').textContent=p.description;
-  $('#modal-visual').innerHTML=p.visual;$('#modal-tags').innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('');
-  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('.modal-close').focus();
+const modal = $('#project-modal');
+const modalPreview = $('#modal-preview');
+const artMarkup = {
+  north: '<div class="work-preview preview-north"><span class="preview-nav">NORTH STUDIO <i>SHOP&nbsp;&nbsp; ABOUT&nbsp;&nbsp; JOURNAL</i></span><span class="preview-heading">Less,<br><i>but better.</i></span><span class="preview-bottle"></span><span class="preview-foot">OBJECTS FOR SLOW LIVING ↗</span></div>',
+  hayat: '<div class="work-preview preview-hayat"><span class="hayat-brand">HAYAT <i>&amp; COMPANY</i></span><span class="hayat-heading">Make room<br>for <i>beautiful.</i></span><span class="hayat-shape"></span><span class="hayat-foot">THE ART OF LIVING ↗</span></div>',
+  poshaq: '<div class="work-preview preview-poshaq"><span class="poshaq-nav">POSHAQ <i>NEW SEASON / 26</i></span><span class="poshaq-heading">FORM<br><i>follows</i><br>feeling.</span><span class="poshaq-disc"></span><span class="poshaq-foot">A STUDY IN MODERN ELEGANCE ↗</span></div>'
+};
+let lastFocused = null;
+function openProject(key) {
+  const project = projects[key];
+  if (!project || !modal) return;
+  lastFocused = document.activeElement;
+  $('#modal-kicker').textContent = project.kicker;
+  $('#modal-title').textContent = project.title;
+  $('#modal-description').textContent = project.description;
+  modalPreview.innerHTML = artMarkup[project.art];
+  $('#modal-tags').innerHTML = project.tags.map(tag => `<span>${tag}</span>`).join('');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  $('.modal-close').focus();
 }
-function closeProject(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-$$('[data-project]').forEach(card=>{
-  card.addEventListener('click',()=>openProject(card.dataset.project));
-  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(card.dataset.project);}});
-});
-$$('[data-close]').forEach(el=>el.addEventListener('click',closeProject));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeProject();});
-
-// 3D tilt, magnetic button and hero parallax
-if(finePointer&&!reduceMotion){
-  $$('[data-tilt]').forEach(card=>{
-    card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg) translateY(-3px)`;});
-    card.addEventListener('pointerleave',()=>card.style.transform='');
-  });
-  $$('.magnetic').forEach(btn=>{
-    btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;btn.style.transform=`translate(${dx*.1}px,${dy*.13}px)`;});
-    btn.addEventListener('pointerleave',()=>btn.style.transform='');
-  });
-  const hero=$('.hero-visual');
-  hero?.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,orb=$('.orb-core',hero);if(orb)orb.style.transform=`rotateX(${-y*10}deg) rotateY(${x*13}deg) translateY(-5px)`;});
-  hero?.addEventListener('pointerleave',()=>{const orb=$('.orb-core',hero);if(orb)orb.style.transform='';});
+function closeProject() {
+  if (!modal?.classList.contains('open')) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  lastFocused?.focus();
 }
-
-// Contact form: prepares a mailto draft. Configure a form backend for true in-page submissions.
-$('#contact-form')?.addEventListener('submit',e=>{
-  e.preventDefault();const form=e.currentTarget,data=new FormData(form);
-  const recipient='hello@yourdomain.com'; // Replace with your real email address.
-  const subject=encodeURIComponent(`Portfolio enquiry: ${data.get('service')}`);
-  const body=encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nService: ${data.get('service')}\n\nProject details:\n${data.get('message')}`);
-  $('#form-note').textContent='Opening your email app with the enquiry details…';
-  location.href=`mailto:${recipient}?subject=${subject}&body=${body}`;
+$$('[data-project]').forEach(button => button.addEventListener('click', () => openProject(button.dataset.project)));
+$$('[data-close]').forEach(button => button.addEventListener('click', closeProject));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { closeProject(); closeMenu(); }
+  if (event.key === 'Tab' && modal?.classList.contains('open')) {
+    const focusable = $$('button, a, input, [tabindex]:not([tabindex="-1"])', modal).filter(el => !el.disabled);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
 });
 
-// Canvas particle field: ambient drift, pointer repulsion, linked constellations, scroll momentum.
-(()=>{
-  const canvas=$('#particle-canvas'),ctx=canvas?.getContext('2d');if(!canvas||!ctx||reduceMotion)return;
-  let w=0,h=0,particles=[],scrollKick=0,lastY=scrollY,frame=0;
-  const pointer={x:-1000,y:-1000},mobile=matchMedia('(max-width:700px)').matches,count=mobile?30:62;
-  function resize(){const dpr=Math.min(devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:Math.random()*1.4+.5,a:Math.random()*.35+.12,hue:Math.random()>.75?305:258}));}
-  addEventListener('resize',resize,{passive:true});addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;},{passive:true});addEventListener('scroll',()=>{scrollKick=Math.max(-8,Math.min(8,(scrollY-lastY)*.18));lastY=scrollY;},{passive:true});resize();
-  function draw(){if(++frame%2===0){ctx.clearRect(0,0,w,h);for(let i=0;i<particles.length;i++){const p=particles[i],dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);if(d<115&&d>0){const f=(115-d)/115;p.vx+=dx/d*f*.018;p.vy+=dy/d*f*.018;}p.vx*=.995;p.vy*=.995;p.x+=p.vx;p.y+=p.vy-scrollKick*.1;if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;if(p.y<-8)p.y=h+8;if(p.y>h+8)p.y=-8;ctx.beginPath();ctx.fillStyle=`hsla(${p.hue},90%,78%,${p.a})`;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();for(let j=i+1;j<particles.length;j++){const q=particles[j],dist=Math.hypot(p.x-q.x,p.y-q.y);if(dist<100){ctx.beginPath();ctx.strokeStyle=`rgba(174,146,235,${(1-dist/100)*.12})`;ctx.lineWidth=.6;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}}}scrollKick*=.88;requestAnimationFrame(draw);}
+// Global particle field: pointer attraction/repulsion, click ripples, and scroll momentum.
+(() => {
+  const canvas = $('#particle-field');
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !ctx || reduceMotion) return;
+  let width = 0, height = 0, dpr = 1, particles = [], frame = 0, scrollPush = 0, previousScroll = scrollY;
+  const isMobile = matchMedia('(max-width: 650px)').matches;
+  const pointer = { x: -9999, y: -9999, down: false, active: false };
+  const ripples = [];
+  const count = isMobile ? 42 : 92;
+  const random = (min, max) => Math.random() * (max - min) + min;
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 1.6);
+    width = innerWidth; height = innerHeight;
+    canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    particles = Array.from({ length: count }, () => ({
+      x: random(0, width), y: random(0, height),
+      vx: random(-.22, .22), vy: random(-.22, .22),
+      homeX: random(0, width), homeY: random(0, height),
+      size: random(.65, 1.75), alpha: random(.2, .72), phase: random(0, Math.PI * 2)
+    }));
+  }
+  function addRipple(x, y) { ripples.push({ x, y, radius: 4, alpha: .62 }); if (ripples.length > 5) ripples.shift(); }
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('pointermove', event => { pointer.x = event.clientX; pointer.y = event.clientY; pointer.active = true; }, { passive: true });
+  window.addEventListener('pointerdown', event => { pointer.down = true; pointer.x = event.clientX; pointer.y = event.clientY; pointer.active = true; addRipple(pointer.x, pointer.y); }, { passive: true });
+  window.addEventListener('pointerup', () => { pointer.down = false; }, { passive: true });
+  window.addEventListener('pointerleave', () => { pointer.active = false; pointer.down = false; });
+  window.addEventListener('scroll', () => { scrollPush = Math.max(-7, Math.min(7, (scrollY - previousScroll) * .12)); previousScroll = scrollY; }, { passive: true });
+  resize();
+
+  function draw() {
+    if (++frame % 2 === 0) {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const dx = pointer.x - p.x, dy = pointer.y - p.y, distance = Math.hypot(dx, dy);
+        if (pointer.active && distance < 150 && distance > 0) {
+          const force = (1 - distance / 150) * (pointer.down ? .052 : -.018);
+          p.vx += dx / distance * force; p.vy += dy / distance * force;
+        }
+        p.vx += (p.homeX - p.x) * .000012;
+        p.vy += (p.homeY - p.y) * .000012;
+        p.vx *= .992; p.vy *= .992;
+        p.x += p.vx; p.y += p.vy - scrollPush * .11;
+        if (p.x < -8) p.x = width + 8; if (p.x > width + 8) p.x = -8;
+        if (p.y < -8) p.y = height + 8; if (p.y > height + 8) p.y = -8;
+        const pulse = .75 + Math.sin(frame * .012 + p.phase) * .25;
+        ctx.beginPath(); ctx.fillStyle = `rgba(213,255,107,${p.alpha * pulse})`;
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j], linkDistance = Math.hypot(p.x - q.x, p.y - q.y);
+          if (linkDistance < 90) {
+            ctx.beginPath(); ctx.strokeStyle = `rgba(193,226,143,${(1 - linkDistance / 90) * .105})`;
+            ctx.lineWidth = .55; ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const ripple = ripples[i]; ripple.radius += 2.2; ripple.alpha *= .965;
+        ctx.beginPath(); ctx.strokeStyle = `rgba(213,255,107,${ripple.alpha})`; ctx.lineWidth = .8;
+        ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2); ctx.stroke();
+        if (ripple.alpha < .025) ripples.splice(i, 1);
+      }
+    }
+    scrollPush *= .9;
+    requestAnimationFrame(draw);
+  }
   draw();
+})();
+
+// Playground: sample rendered text and move tiny points into its shape.
+(() => {
+  const canvas = $('#word-canvas'), input = $('#word-input'), form = $('#word-form');
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !ctx) return;
+  let width = 0, height = 0, dots = [], targets = [], animationFrame = 0;
+  const reduced = reduceMotion;
+  const rand = (min, max) => Math.random() * (max - min) + min;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    width = rect.width; height = rect.height;
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    shapeText(input.value || 'DREAM', true);
+  }
+  function shapeText(value, immediate = false) {
+    const text = (value || 'DREAM').trim().slice(0, 14).toUpperCase();
+    const off = document.createElement('canvas');
+    const octx = off.getContext('2d');
+    off.width = Math.max(1, Math.floor(width)); off.height = Math.max(1, Math.floor(height));
+    let fontSize = Math.min(height * .42, width / Math.max(text.length, 3) * 1.35);
+    octx.font = `800 ${fontSize}px Manrope, Arial, sans-serif`;
+    while (octx.measureText(text).width > width * .82 && fontSize > 14) {
+      fontSize -= 2; octx.font = `800 ${fontSize}px Manrope, Arial, sans-serif`;
+    }
+    octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillStyle = '#fff';
+    octx.fillText(text, width / 2, height / 2);
+    const pixels = octx.getImageData(0, 0, off.width, off.height).data;
+    const nextTargets = [];
+    const step = width < 400 ? 5 : 6;
+    for (let y = 0; y < off.height; y += step) {
+      for (let x = 0; x < off.width; x += step) {
+        if (pixels[(y * off.width + x) * 4 + 3] > 100) nextTargets.push({ x, y });
+      }
+    }
+    // Cap particle count on low-power devices while keeping the word legible.
+    const cap = width < 400 ? 950 : 1450;
+    if (nextTargets.length > cap) {
+      const stride = nextTargets.length / cap;
+      targets = Array.from({ length: cap }, (_, i) => nextTargets[Math.floor(i * stride)]);
+    } else targets = nextTargets;
+    const old = dots;
+    dots = targets.map((target, index) => {
+      const existing = old[index];
+      return existing ? { ...existing, tx: target.x, ty: target.y } : {
+        x: rand(0, width), y: rand(0, height), tx: target.x, ty: target.y,
+        vx: rand(-1, 1), vy: rand(-1, 1), size: rand(.65, 1.4), phase: rand(0, 6.28)
+      };
+    });
+    if (immediate) dots.forEach(dot => { dot.x = dot.tx; dot.y = dot.ty; });
+  }
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    const time = performance.now() * .001;
+    for (const dot of dots) {
+      if (!reduced) {
+        dot.vx += (dot.tx - dot.x) * .018; dot.vy += (dot.ty - dot.y) * .018;
+        dot.vx *= .82; dot.vy *= .82; dot.x += dot.vx; dot.y += dot.vy;
+      } else { dot.x = dot.tx; dot.y = dot.ty; }
+      const flicker = .65 + Math.sin(time * 2 + dot.phase) * .22;
+      ctx.fillStyle = `rgba(213,255,107,${flicker})`;
+      ctx.fillRect(dot.x, dot.y, dot.size, dot.size);
+    }
+    animationFrame = requestAnimationFrame(animate);
+  }
+  form?.addEventListener('submit', event => {
+    event.preventDefault();
+    const clean = (input.value || '').replace(/[^a-z0-9 .!?_-]/gi, '').trim().slice(0, 14);
+    input.value = clean || 'DREAM';
+    shapeText(input.value);
+  });
+  input?.addEventListener('input', () => {
+    if (!input.value.trim()) return;
+    // Update the target word while typing, but debounce the expensive pixel sampling.
+    clearTimeout(input._shapeTimer);
+    input._shapeTimer = setTimeout(() => shapeText(input.value), 180);
+  });
+  window.addEventListener('resize', resize, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  resize(); animate();
+  window.addEventListener('pagehide', () => cancelAnimationFrame(animationFrame), { once: true });
 })();
