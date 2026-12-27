@@ -52,9 +52,41 @@ if (finePointer && cursor && !reduceMotion) {
     cursor.style.top = `${event.clientY}px`;
     cursor.classList.add('visible');
   }, { passive: true });
-  document.addEventListener('pointerover', event => cursor.classList.toggle('hover', Boolean(event.target.closest('a, button, input'))));
+  document.addEventListener('pointerover', event => { const target = event.target.closest('a, button, input'); cursor.classList.toggle('hover', Boolean(target)); cursor.dataset.label = target?.matches('[data-project]') ? 'VIEW' : target?.matches('.contact-link') ? 'EMAIL' : 'OPEN'; });
   document.addEventListener('pointerleave', () => cursor.classList.remove('visible'));
 }
+
+
+// Scroll progress, back-to-top control, and subtle project-card tilt.
+(() => {
+  const progress = $('.scroll-progress i');
+  const topButton = $('.back-to-top');
+  let ticking = false;
+  function updateScrollUI() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    if (progress) progress.style.width = `${ratio * 100}%`;
+    topButton?.classList.toggle('visible', scrollY > 520);
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(updateScrollUI); ticking = true; }
+  }, { passive: true });
+  window.addEventListener('resize', updateScrollUI, { passive: true });
+  updateScrollUI();
+  topButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  if (!finePointer || reduceMotion || innerWidth <= 900) return;
+  $$('.work-row').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      card.style.transform = `perspective(900px) rotateX(${y * -2.2}deg) rotateY(${x * 2.8}deg) translateY(-2px)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+})();
 
 // Clickable project rows open honest concept case studies.
 const projects = {

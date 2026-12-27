@@ -1,25 +1,20 @@
-# Saim Ahmad — Portfolio
+# Saim Ahmad — Portfolio (Version 5)
 
-A responsive, dark portfolio for GitHub Pages. Built with plain HTML, CSS, and JavaScript.
+A dark, lime-accented portfolio for Shopify and WordPress development. All showcased projects are explicitly labelled as self-initiated concepts.
 
-## Included interactions
-- Full-screen particle field with pointer interaction, press-and-hold attraction, click ripples, and scroll momentum.
-- Responsive navigation for desktop and mobile.
-- Animated section reveals and hover-responsive work rows.
-- Accessible project detail dialogs for the three portfolio concepts.
-- A particle typography playground where visitors can enter a word.
-- Custom pointer ring on desktop and reduced-motion support.
+## Files
+- `index.html` — page structure and content
+- `style.css` — responsive styling and motion
+- `script.js` — navigation, particles, project modal, playground, scroll progress, card tilt, and interactions
 
-## Publish on GitHub Pages
-1. Create a **public** repository named `saim-ahmad-portfolio` under the GitHub account `DreamLyrics`.
-2. Upload `index.html`, `style.css`, `script.js`, and `README.md` to the repository root (not inside another folder).
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
-5. The site should publish at `https://dreamlyrics.github.io/saim-ahmad-portfolio/`.
+## Run locally
+Open `index.html` in a modern browser. No build step or package installation is required. Google Fonts are loaded remotely; system fallbacks are provided.
 
-## Before publishing
-- Replace `hello@yourdomain.com` in `index.html` with the email address you want visitors to use.
-- The three showcased projects are explicitly marked as self-initiated concepts. Replace them with real, permission-cleared work when available.
-- This is a static site. The contact links open the visitor's email app; they do not submit to a server or store messages.
+## Publish with GitHub Pages
+Upload the four files directly into the repository root (the same level as the repository's existing `index.html`), commit to `main`, and keep Pages set to **Deploy from a branch → main → /(root)**. Do not upload the enclosing ZIP folder itself.
 
-No build step, package manager, or backend is required.
+## Notes
+- No framework, server, or build process is required.
+- The project cards are concept case studies, not claimed client launches.
+- Contact email is `www.dreamlyrics@gmail.com`.
+- GitHub profile: https://github.com/DreamLyrics

@@ -16,10 +16,12 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
   <div class="loader" aria-hidden="true"><div class="loader-mark">SA<span>.</span></div><div class="loader-track"><i></i></div><p>MAKING THINGS MOVE</p></div>
   <canvas id="particle-field" aria-hidden="true"></canvas>
   <div class="noise" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div class="cursor" aria-hidden="true" data-label="OPEN"><span></span></div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
 
   <header class="topbar">
     <a class="wordmark" href="#top" aria-label="Saim Ahmad, back to top"><span class="wordmark-symbol">S<span>.</span></span><span>SAIM AHMAD</span></a>
@@ -103,7 +105,7 @@
       <div class="section-shell playground-grid"><div class="playground-copy"><p class="eyebrow mono">04 / PARTICLE PLAYGROUND</p><h2>Give the<br>field a <em>word.</em></h2><p>Type something. Watch the particles find their shape. This little corner is here to be played with.</p><form id="word-form" class="word-form"><label class="sr-only" for="word-input">Enter a word</label><input id="word-input" type="text" maxlength="14" value="DREAM" autocomplete="off" spellcheck="false" placeholder="TYPE A WORD"><button type="submit" aria-label="Shape particles into your word">↗</button></form><p class="mono playground-hint">UP TO 14 CHARACTERS · PRESS ENTER</p></div><div class="playground-stage"><canvas id="word-canvas" aria-label="Animated particles forming your word"></canvas><span class="stage-corner mono">INTERACTIVE STUDY / 01</span></div></div>
     </section>
 
-    <section class="contact-section section-shell" id="contact"><div class="contact-top"><p class="eyebrow mono">05 / HAVE A PROJECT?</p><span class="contact-orbit" aria-hidden="true">✳</span></div><h2>Let's make<br>something <em>matter.</em></h2><div class="contact-bottom"><p>Have a store to build, a website to improve, or an idea that needs a place on the internet? Tell me a little about it.</p><a class="contact-link" href="mailto:hello@yourdomain.com?subject=Project%20enquiry"><span>START A CONVERSATION</span><b>↗</b></a></div></section>
+    <section class="contact-section section-shell" id="contact"><div class="contact-top"><p class="eyebrow mono">05 / HAVE A PROJECT?</p><span class="contact-orbit" aria-hidden="true">✳</span></div><h2>Let's make<br>something <em>matter.</em></h2><div class="contact-bottom"><p>Have a store to build, a website to improve, or an idea that needs a place on the internet? Tell me a little about it.</p><a class="contact-link" href="mailto:www.dreamlyrics@gmail.com?subject=Project%20enquiry"><span>START A CONVERSATION</span><b>↗</b></a></div></section>
   </main>
 
   <footer class="footer section-shell"><a class="footer-brand" href="#top">SA<span>.</span></a><span class="mono footer-location">RAHIM YAR KHAN, PAKISTAN · REMOTE</span><div class="footer-links"><a href="https://github.com/DreamLyrics" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="mailto:www.dreamlyrics@gmail.com">EMAIL ↗</a></div><span class="mono copyright">© <span id="year">2026</span> SAIM AHMAD</span></footer>
